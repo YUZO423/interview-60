@@ -1,6 +1,6 @@
 // ビルド時に、全ローカル資産とバージョンを埋め込みます。
-const CACHE = 'interview60-1795410650665';
-const ASSETS = ["./assets/index-CchStfag.css","./assets/index-J3gu2i1u.js","./assets/read-excel-file-S93-Ej8n.js","./icon-192.png","./icon-512.png","./icon.svg","./index.html","./manifest.webmanifest"];
+const CACHE = 'interview60-1796975474795';
+const ASSETS = ["./assets/index-DMseF7EV.js","./assets/index-QK5Kmv9x.css","./assets/read-excel-file-S93-Ej8n.js","./icon-192.png","./icon-512.png","./icon.svg","./index.html","./manifest.webmanifest"];
 self.addEventListener('install', event => {
   // 新版のキャッシュへ古いHTTPキャッシュのHTMLを混ぜない。
   event.waitUntil(caches.open(CACHE)
@@ -25,7 +25,7 @@ async function currentPage(request) {
     // HTMLだけを上書きせず、オフラインでは同じ版のHTMLと資産を使う。
     const cache = await caches.open(CACHE);
     return await cache.match(new URL('./index.html', self.location.href)) || new Response(
-      '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>面接60</title><p>接続を確認して、もう一度開いてください。保存した問題・履歴は削除されていません。</p></html>',
+      '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MS60</title><p>接続を確認して、もう一度開いてください。保存した問題・履歴は削除されていません。</p></html>',
       { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
     );
   } finally { clearTimeout(timer); }
